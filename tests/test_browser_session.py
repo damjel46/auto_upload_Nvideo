@@ -30,3 +30,17 @@ def test_ensure_logged_in_waits_for_user_when_logged_out(logged_out_studio_page)
     browser_session.ensure_logged_in(logged_out_studio_page, wait_for_user=fake_wait)
 
     assert calls == [1]
+
+
+def test_ensure_logged_in_raises_after_max_attempts_exhausted(logged_out_studio_page):
+    calls = []
+
+    def fake_wait():
+        calls.append(1)
+        # 로그인 상태로 전환되지 않음 (사용자가 로그인을 완료하지 못한 상황을 시뮬레이션)
+
+    import pytest
+    with pytest.raises(RuntimeError):
+        browser_session.ensure_logged_in(logged_out_studio_page, wait_for_user=fake_wait, max_attempts=2)
+
+    assert calls == [1, 1]
