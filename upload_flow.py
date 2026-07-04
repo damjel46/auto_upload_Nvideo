@@ -6,6 +6,9 @@ import selectors as SEL
 
 
 def open_upload_dialog(page: Page, upload_type: str) -> None:
+    if upload_type not in ("동영상", "클립"):
+        raise ValueError(f"알 수 없는 업로드유형입니다: {upload_type!r}")
+
     page.get_by_text(SEL.CREATE_BUTTON_TEXT, exact=True).click()
     menu_text = SEL.MENU_VIDEO_TEXT if upload_type == "동영상" else SEL.MENU_CLIP_TEXT
     page.get_by_text(menu_text, exact=True).click()

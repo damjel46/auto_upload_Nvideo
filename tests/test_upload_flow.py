@@ -26,3 +26,10 @@ def test_clip_upload_uses_clip_modal_title(studio_page, tmp_path):
 
     upload_flow.select_file(studio_page, str(video))
     assert studio_page.locator("#detail-title-heading").inner_text() == "클립 상세 정보"
+
+
+def test_open_upload_dialog_rejects_unknown_upload_type(studio_page):
+    import pytest
+
+    with pytest.raises(ValueError):
+        upload_flow.open_upload_dialog(studio_page, "블로그")
