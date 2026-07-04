@@ -3,6 +3,7 @@
 import argparse
 import datetime
 import pathlib
+import sys
 
 import browser_session
 import channel as channel_mod
@@ -41,8 +42,8 @@ class RealUploadOps:
         upload_flow.save(self.page)
 
 
-def run(excel_path: str, profile_dir: str = DEFAULT_PROFILE_DIR) -> None:
-    with browser_session.browser_session(profile_dir) as context:
+def run(excel_path: str, profile_dir: str = DEFAULT_PROFILE_DIR, headless: bool = False) -> None:
+    with browser_session.browser_session(profile_dir, headless=headless) as context:
         page = context.pages[0] if context.pages else context.new_page()
         page.goto(DASHBOARD_URL)
         browser_session.ensure_logged_in(page)
@@ -51,7 +52,10 @@ def run(excel_path: str, profile_dir: str = DEFAULT_PROFILE_DIR) -> None:
         ops = RealUploadOps(page)
         results = row_processor.process_all(ops, rows)
 
-        log_path = f"upload_log_{datetime.datetime.now():%Y%m%d_%H%M%S}.txt"
+        log_path = str(
+            pathlib.Path(__file__).parent
+            / f"upload_log_{datetime.datetime.now():%Y%m%d_%H%M%S}.txt"
+        )
         success = 0
         failure = 0
         with open(log_path, "w", encoding="utf-8") as log_file:
@@ -70,8 +74,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="네이버TV 업로드 자동화")
     parser.add_argument("excel_path", help="업로드 목록 엑셀 파일 경로")
     parser.add_argument("--profile-dir", default=DEFAULT_PROFILE_DIR)
+    parser.add_argument(
+        "--headless",
+        action="store_true",
+        help="브라우저 창을 표시하지 않고 실행 (이미 로그인된 프로필 필요)",
+    )
     args = parser.parse_args()
-    run(args.excel_path, args.profile_dir)
+    try:
+        run(args.excel_path, args.profile_dir, headless=args.headless)
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        print(f"오류: {exc}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
