@@ -1,0 +1,131 @@
+<!-- naver_tv_uploader/tests/fixtures/studio.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>Creator Studio Mock</title></head>
+<body>
+  <div id="login-required" style="display:none">로그인이 필요합니다</div>
+
+  <div id="dashboard">
+    <div id="channel-switcher">
+      <button id="channel-btn">nonni_2</button>
+      <div id="channel-list" style="display:none">
+        <div class="channel-item" data-channel="nonni_2">nonni_2</div>
+        <div class="channel-item" data-channel="nonni">nonni</div>
+      </div>
+    </div>
+
+    <button id="create-btn">+ 만들기</button>
+    <div id="create-menu" style="display:none">
+      <div class="menu-item" id="menu-video">동영상 업로드</div>
+      <div class="menu-item" id="menu-clip">클립 업로드</div>
+    </div>
+
+    <div id="content-list"></div>
+  </div>
+
+  <div id="upload-modal" style="display:none">
+    <h2 id="upload-modal-title"></h2>
+    <input type="file" id="file-input" style="display:none" />
+    <button id="file-select-btn">파일 선택</button>
+  </div>
+
+  <div id="detail-modal" style="display:none">
+    <h2 id="detail-title-heading"></h2>
+    <label for="title-input">제목 *</label>
+    <input id="title-input" />
+    <label for="desc-input">설명</label>
+    <textarea id="desc-input"></textarea>
+    <button id="cover-icon-btn">cover</button>
+    <div id="encoding-status">인코딩 중 0%</div>
+    <button id="save-btn" disabled>저장</button>
+  </div>
+
+  <div id="cover-modal" style="display:none">
+    <h2>커버 이미지</h2>
+    <input type="file" id="cover-file-input" style="display:none" />
+    <button id="cover-empty-slot">커스텀 업로드</button>
+    <input type="file" id="cover-1x1-file-input" style="display:none" />
+    <button id="cover-1x1-empty-slot">1:1 커스텀 업로드</button>
+    <button id="cover-complete-btn">완료</button>
+  </div>
+
+<script>
+  if (new URLSearchParams(location.search).get("loggedout") === "1") {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("login-required").style.display = "block";
+  }
+
+  const channelBtn = document.getElementById("channel-btn");
+  const channelList = document.getElementById("channel-list");
+  channelBtn.onclick = () => {
+    channelList.style.display = channelList.style.display === "none" ? "block" : "none";
+  };
+  document.querySelectorAll(".channel-item").forEach((el) => {
+    el.onclick = () => {
+      channelBtn.textContent = el.dataset.channel;
+      channelList.style.display = "none";
+    };
+  });
+
+  const createBtn = document.getElementById("create-btn");
+  const createMenu = document.getElementById("create-menu");
+  createBtn.onclick = () => {
+    createMenu.style.display = createMenu.style.display === "none" ? "block" : "none";
+  };
+
+  function openUploadModal(type) {
+    createMenu.style.display = "none";
+    document.getElementById("upload-modal-title").textContent =
+      type === "video" ? "동영상 업로드" : "클립 업로드";
+    document.getElementById("upload-modal").dataset.type = type;
+    document.getElementById("upload-modal").style.display = "block";
+  }
+  document.getElementById("menu-video").onclick = () => openUploadModal("video");
+  document.getElementById("menu-clip").onclick = () => openUploadModal("clip");
+
+  document.getElementById("file-select-btn").onclick = () => {
+    document.getElementById("file-input").click();
+  };
+
+  document.getElementById("file-input").onchange = () => {
+    const type = document.getElementById("upload-modal").dataset.type;
+    document.getElementById("upload-modal").style.display = "none";
+    document.getElementById("detail-title-heading").textContent =
+      type === "video" ? "동영상 상세 정보" : "클립 상세 정보";
+    document.getElementById("title-input").maxLength = type === "video" ? 120 : 24;
+    document.getElementById("detail-modal").dataset.type = type;
+    document.getElementById("encoding-status").style.display = "block";
+    document.getElementById("encoding-status").textContent = "인코딩 중 0%";
+    const saveBtn = document.getElementById("save-btn");
+    saveBtn.disabled = true;
+    document.getElementById("detail-modal").style.display = "block";
+    setTimeout(() => {
+      document.getElementById("encoding-status").style.display = "none";
+      saveBtn.disabled = false;
+    }, 200);
+  };
+
+  document.getElementById("cover-icon-btn").onclick = () => {
+    document.getElementById("cover-modal").style.display = "block";
+  };
+  document.getElementById("cover-empty-slot").onclick = () => {
+    document.getElementById("cover-file-input").click();
+  };
+  document.getElementById("cover-1x1-empty-slot").onclick = () => {
+    document.getElementById("cover-1x1-file-input").click();
+  };
+  document.getElementById("cover-complete-btn").onclick = () => {
+    document.getElementById("cover-modal").style.display = "none";
+  };
+
+  document.getElementById("save-btn").onclick = () => {
+    const title = document.getElementById("title-input").value;
+    const item = document.createElement("div");
+    item.className = "content-item";
+    item.textContent = title;
+    document.getElementById("content-list").appendChild(item);
+    document.getElementById("detail-modal").style.display = "none";
+  };
+</script>
+</body>
+</html>
