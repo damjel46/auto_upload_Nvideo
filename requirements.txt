@@ -1,3 +1,4 @@
+# Python 3.10 이상 필요 (str | None 타입 힌트 사용)
 playwright>=1.40
 openpyxl>=3.1
 pytest>=7.4

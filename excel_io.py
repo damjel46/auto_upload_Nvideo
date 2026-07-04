@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import os
 import openpyxl
 
+HEADERS = ["채널명", "업로드유형", "영상경로", "제목", "설명", "썸네일경로", "상태", "비고"]
+
 VALID_UPLOAD_TYPES = ("동영상", "클립")
 TITLE_LIMITS = {"동영상": 120, "클립": 24}
 DESC_LIMITS = {"동영상": (0, 3000), "클립": (10, 200)}
@@ -31,8 +33,16 @@ class UploadRow:
 
 
 def read_rows(path: str) -> list[UploadRow]:
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"엑셀 파일을 찾을 수 없습니다: {path}")
+
     wb = openpyxl.load_workbook(path)
     ws = wb.active
+
+    header = [ws.cell(row=1, column=i).value for i in range(1, 9)]
+    if header != HEADERS:
+        raise ValueError(f"엑셀 헤더가 올바르지 않습니다. 필요한 컬럼 순서: {HEADERS}")
+
     rows: list[UploadRow] = []
     for excel_row in range(2, ws.max_row + 1):
         channel = ws.cell(row=excel_row, column=COL_CHANNEL).value

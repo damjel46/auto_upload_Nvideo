@@ -75,6 +75,52 @@ def test_validate_row_accepts_valid_video_row(tmp_path):
     assert error == "영상 파일을 찾을 수 없습니다: " + str(tmp_path / "missing.mp4")
 
 
+def test_validate_row_rejects_short_description_for_clip(tmp_path):
+    path = make_workbook(
+        tmp_path,
+        [["nonni_2", "클립", "C:/v/a.mp4", "제목1", "짧은설명", "", "", ""]],
+    )
+    row = excel_io.read_rows(path)[0]
+
+    error = excel_io.validate_row(row)
+
+    assert error == "클립 설명은 10~200자여야 합니다."
+
+
+def test_validate_row_rejects_missing_thumbnail(tmp_path):
+    video_path = tmp_path / "a.mp4"
+    video_path.write_bytes(b"data")
+    missing_thumbnail = tmp_path / "missing_thumb.png"
+    path = make_workbook(
+        tmp_path,
+        [["nonni_2", "동영상", str(video_path), "제목1", "설명1", str(missing_thumbnail), "", ""]],
+    )
+    row = excel_io.read_rows(path)[0]
+
+    error = excel_io.validate_row(row)
+
+    assert error == f"썸네일 파일을 찾을 수 없습니다: {missing_thumbnail}"
+
+
+def test_read_rows_raises_for_missing_file(tmp_path):
+    missing_path = str(tmp_path / "does_not_exist.xlsx")
+
+    with pytest.raises(FileNotFoundError, match="엑셀 파일을 찾을 수 없습니다"):
+        excel_io.read_rows(missing_path)
+
+
+def test_read_rows_raises_for_invalid_header(tmp_path):
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["채널", "유형", "영상경로", "제목", "설명", "썸네일경로", "상태", "비고"])
+    ws.append(["nonni_2", "동영상", "C:/v/a.mp4", "제목1", "설명1", "", "", ""])
+    path = tmp_path / "bad_header.xlsx"
+    wb.save(path)
+
+    with pytest.raises(ValueError, match="엑셀 헤더가 올바르지 않습니다"):
+        excel_io.read_rows(str(path))
+
+
 def test_write_status_updates_status_and_note(tmp_path):
     path = make_workbook(
         tmp_path,
