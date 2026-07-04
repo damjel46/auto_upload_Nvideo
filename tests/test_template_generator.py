@@ -40,3 +40,21 @@ def test_create_template_upload_type_validation_is_list(tmp_path):
     assert len(list_validations) == 1
     assert "동영상" in list_validations[0].formula1
     assert "클립" in list_validations[0].formula1
+
+
+def test_create_template_title_and_description_validations_have_expected_formulas(tmp_path):
+    path = tmp_path / "template.xlsx"
+
+    template_generator.create_template(str(path))
+
+    wb = openpyxl.load_workbook(path)
+    ws = wb.active
+    custom_validations = {
+        dv.sqref: dv.formula1
+        for dv in ws.data_validations.dataValidation
+        if dv.type == "custom"
+    }
+    title_formula = next(f for sqref, f in custom_validations.items() if "D2" in str(sqref))
+    desc_formula = next(f for sqref, f in custom_validations.items() if "E2" in str(sqref))
+    assert title_formula == '=IF($B2="클립",LEN(D2)<=24,LEN(D2)<=120)'
+    assert desc_formula == '=IF($B2="클립",AND(LEN(E2)>=10,LEN(E2)<=200),LEN(E2)<=3000)'
