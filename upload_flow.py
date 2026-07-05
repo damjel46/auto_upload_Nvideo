@@ -11,7 +11,8 @@ def open_upload_dialog(page: Page, upload_type: str) -> None:
 
     page.get_by_text(SEL.CREATE_BUTTON_TEXT, exact=True).click()
     menu_text = SEL.MENU_VIDEO_TEXT if upload_type == "동영상" else SEL.MENU_CLIP_TEXT
-    page.get_by_text(menu_text, exact=True).click()
+    # 메뉴 항목 텍스트가 화면에 중복 렌더링되는 경우가 있어(listbox 안/밖) .first로 특정한다.
+    page.get_by_text(menu_text, exact=True).first.click()
 
 
 def select_file(page: Page, video_path: str) -> None:
