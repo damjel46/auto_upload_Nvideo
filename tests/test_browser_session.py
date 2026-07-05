@@ -1,4 +1,6 @@
 # naver_tv_uploader/tests/test_browser_session.py
+from unittest.mock import MagicMock, patch
+
 import browser_session
 
 
@@ -44,3 +46,31 @@ def test_ensure_logged_in_raises_after_max_attempts_exhausted(logged_out_studio_
         browser_session.ensure_logged_in(logged_out_studio_page, wait_for_user=fake_wait, max_attempts=2)
 
     assert calls == [1, 1]
+
+
+def test_launch_persistent_context_passes_chrome_channel_by_default():
+    with patch("browser_session.sync_playwright") as mock_sync_playwright:
+        mock_playwright = MagicMock()
+        mock_sync_playwright.return_value.start.return_value = mock_playwright
+        mock_context = MagicMock()
+        mock_playwright.chromium.launch_persistent_context.return_value = mock_context
+
+        playwright, context = browser_session.launch_persistent_context("some/profile/dir")
+
+        mock_playwright.chromium.launch_persistent_context.assert_called_once_with(
+            "some/profile/dir", headless=False, channel="chrome"
+        )
+        assert playwright is mock_playwright
+        assert context is mock_context
+
+
+def test_launch_persistent_context_allows_channel_override():
+    with patch("browser_session.sync_playwright") as mock_sync_playwright:
+        mock_playwright = MagicMock()
+        mock_sync_playwright.return_value.start.return_value = mock_playwright
+
+        browser_session.launch_persistent_context("some/profile/dir", channel="msedge")
+
+        mock_playwright.chromium.launch_persistent_context.assert_called_once_with(
+            "some/profile/dir", headless=False, channel="msedge"
+        )

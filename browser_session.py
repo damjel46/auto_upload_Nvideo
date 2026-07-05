@@ -7,23 +7,29 @@ from playwright.sync_api import sync_playwright, Page
 import selectors as SEL
 
 
-def launch_persistent_context(profile_dir: str, headless: bool = False):
+def launch_persistent_context(
+    profile_dir: str, headless: bool = False, channel: str = "chrome"
+):
     # headless 기본값은 False: 최초 설정 시 사용자가 브라우저 창에서
     # 실제 네이버 로그인 페이지를 보고 직접 상호작용할 수 있어야 하기 때문
     # (테스트 픽스처는 항상 headless로 실행됨).
+    # channel 기본값은 "chrome": Playwright 전용 크로미움을 따로 배포/설치할
+    # 필요 없이, 대상 PC에 이미 설치된 크롬을 그대로 제어하기 위함.
     playwright = sync_playwright().start()
     context = playwright.chromium.launch_persistent_context(
-        profile_dir, headless=headless
+        profile_dir, headless=headless, channel=channel
     )
     return playwright, context
 
 
 @contextmanager
-def browser_session(profile_dir: str, headless: bool = False):
+def browser_session(profile_dir: str, headless: bool = False, channel: str = "chrome"):
     """launch_persistent_context를 감싸 컨텍스트 종료를 보장하는 헬퍼.
     사용 예: with browser_session(profile_dir) as context: ...
     """
-    playwright, context = launch_persistent_context(profile_dir, headless=headless)
+    playwright, context = launch_persistent_context(
+        profile_dir, headless=headless, channel=channel
+    )
     try:
         yield context
     finally:
