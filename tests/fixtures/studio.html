@@ -60,6 +60,11 @@
     <button id="cover-complete-btn">완료</button>
   </div>
 
+  <div id="encoding-confirm-modal" style="display:none">
+    <strong>영상을 인코딩하고 있습니다.</strong>
+    <button id="encoding-confirm-btn">확인</button>
+  </div>
+
 <script>
   const ENCODING_DELAY_MS = 200; // simulates the real site's async encoding/cover-extraction delay
 
@@ -147,6 +152,10 @@
   };
 
   document.getElementById("save-btn").onclick = () => {
+    document.getElementById("encoding-confirm-modal").style.display = "block";
+  };
+  document.getElementById("encoding-confirm-btn").onclick = () => {
+    document.getElementById("encoding-confirm-modal").style.display = "none";
     const title = document.getElementById("title-input").value;
     const item = document.createElement("div");
     item.className = "content-item";

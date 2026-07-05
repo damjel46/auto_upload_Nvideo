@@ -36,3 +36,11 @@ def wait_for_save_enabled(page: Page, timeout_ms: int = 180000) -> None:
 
 def save(page: Page) -> None:
     page.locator(SEL.SAVE_BUTTON).click()
+    # 인코딩이 아직 끝나지 않았을 때 "영상을 인코딩하고 있습니다" 확인 팝업이 뜨는
+    # 경우가 있다 (항상 뜨는 건 아님). 뜨면 확인을 눌러 닫아준다.
+    try:
+        page.get_by_role(
+            "button", name=SEL.ENCODING_CONFIRM_BUTTON_TEXT, exact=True
+        ).click(timeout=SEL.ENCODING_CONFIRM_TIMEOUT_MS)
+    except Exception:
+        pass

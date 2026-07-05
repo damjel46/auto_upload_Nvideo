@@ -37,5 +37,9 @@ COVER_COMPLETE_BUTTON_TEXT = "완료"
 # 명시적으로 "공개"를 선택한다. exact=True로 매칭해야 "비공개"/"공개 예약"과 헷갈리지 않는다.
 PUBLIC_RADIO_LABEL_TEXT = "공개"
 
+# 저장 후 인코딩 미완료 확인 팝업 (항상 뜨는 건 아님)
+ENCODING_CONFIRM_BUTTON_TEXT = "확인"
+ENCODING_CONFIRM_TIMEOUT_MS = 3000
+
 # 로그인 상태 확인
 LOGGED_IN_MARKER = CHANNEL_SWITCHER_BUTTON
