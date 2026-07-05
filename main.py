@@ -11,6 +11,7 @@ import excel_io
 import row_processor
 import thumbnail
 import upload_flow
+from gui_notify import notify as _notify
 from playwright.sync_api import Error as PlaywrightError
 
 DASHBOARD_URL = "https://creator.tv.naver.com/"
@@ -47,26 +48,6 @@ def _resolve_excel_path(cli_arg: str | None, ask_func=None) -> str | None:
         filetypes=[("Excel files", "*.xlsx"), ("모든 파일", "*.*")],
     )
     return selected or None
-
-
-def _notify(title: str, message: str, error: bool = False) -> None:
-    """콘솔 출력과 함께, 가능하면 팝업창으로도 알린다 (콘솔이 안 보이는
-    실행 환경을 고려한 이중 안내). 팝업 자체가 실패해도 이 함수는 예외를
-    던지지 않지만, 진단을 위해 실패 사유를 stderr에 남긴다."""
-    print(message)
-    try:
-        import tkinter as tk
-        from tkinter import messagebox
-
-        root = tk.Tk()
-        root.withdraw()
-        if error:
-            messagebox.showerror(title, message)
-        else:
-            messagebox.showinfo(title, message)
-        root.destroy()
-    except Exception as exc:
-        print(f"(팝업창 표시 실패, 무시하고 진행: {exc})", file=sys.stderr)
 
 
 class RealUploadOps:
