@@ -6,3 +6,6 @@ chrome_profile/
 !template*.xlsx
 upload_log_*.txt
 .venv/
+build/
+dist/
+*.spec
