@@ -4,7 +4,8 @@
 # 채널 전환
 # 2026-07: 실사이트 DevTools로 확인한 실제 값으로 수정 (#channel-btn은 추측이었고 실제로 존재하지 않았음)
 CHANNEL_SWITCHER_BUTTON = '[class*="ButtonChannelWrap_channel_name"]'
-CHANNEL_ITEM = ".channel-item"
+# 2026-07: 실사이트 DevTools로 확인한 실제 값으로 수정 (.channel-item은 추측이었고 실제로 존재하지 않았음)
+CHANNEL_ITEM = 'li[class*="ChannelDropdown_list_item"] button[class*="ChannelDropdown_button"]'
 
 # 업로드 시작
 CREATE_BUTTON_TEXT = "+ 만들기"
