@@ -12,7 +12,7 @@ def switch_channel(page: Page, channel_name: str, timeout_ms: int = 5000) -> Non
     if current == channel_name:
         return
 
-    page.locator(SEL.CHANNEL_SWITCHER_BUTTON).click()
+    page.locator(SEL.CHANNEL_SWITCHER_BUTTON).first.click()
     # has_text는 부분 문자열 매칭이므로, "nonni"가 "nonni_2"에도 매칭되는 것을 막기 위해 정확히 일치하는 항목만 선택한다.
     exact = re.compile(rf"^{re.escape(channel_name)}$")
     item = page.locator(SEL.CHANNEL_ITEM).filter(has_text=exact).first
