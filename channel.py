@@ -8,7 +8,7 @@ import selectors as SEL
 
 
 def switch_channel(page: Page, channel_name: str, timeout_ms: int = 5000) -> None:
-    current = page.locator(SEL.CHANNEL_SWITCHER_BUTTON).inner_text().strip()
+    current = page.locator(SEL.CHANNEL_SWITCHER_BUTTON).first.inner_text().strip()
     if current == channel_name:
         return
 

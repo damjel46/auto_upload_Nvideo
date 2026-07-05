@@ -2,7 +2,8 @@
 """Creator Studio 화면 로케이터. 실사이트 DOM이 다르면 이 파일만 수정하면 된다."""
 
 # 채널 전환
-CHANNEL_SWITCHER_BUTTON = "#channel-btn"
+# 2026-07: 실사이트 DevTools로 확인한 실제 값으로 수정 (#channel-btn은 추측이었고 실제로 존재하지 않았음)
+CHANNEL_SWITCHER_BUTTON = '[class*="ButtonChannelWrap_channel_name"]'
 CHANNEL_ITEM = ".channel-item"
 
 # 업로드 시작
@@ -26,4 +27,4 @@ COVER_1X1_EMPTY_SLOT = "#cover-1x1-empty-slot"
 COVER_COMPLETE_BUTTON_TEXT = "완료"
 
 # 로그인 상태 확인
-LOGGED_IN_MARKER = "#channel-btn"
+LOGGED_IN_MARKER = CHANNEL_SWITCHER_BUTTON
