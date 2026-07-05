@@ -40,3 +40,15 @@ def test_resolve_excel_path_returns_none_when_dialog_cancelled():
     result = main._resolve_excel_path(None, ask_func=lambda **kwargs: "")
 
     assert result is None
+
+
+def test_main_notifies_when_no_excel_path_selected(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["main.py"])
+    monkeypatch.setattr(main, "_resolve_excel_path", lambda cli_arg, ask_func=None: None)
+
+    notify_calls = []
+    monkeypatch.setattr(main, "_notify", lambda title, message, error=False: notify_calls.append((title, message, error)))
+
+    main.main()
+
+    assert notify_calls == [("알림", "파일을 선택하지 않아 종료합니다.", False)]
