@@ -42,6 +42,33 @@ def test_resolve_excel_path_returns_none_when_dialog_cancelled():
     assert result is None
 
 
+def test_resolve_profile_dir_returns_cli_arg_when_given(monkeypatch, tmp_path):
+    monkeypatch.setattr(main, "_app_dir", lambda: tmp_path)
+
+    result = main._resolve_profile_dir("D:\\custom\\profile")
+
+    assert result == "D:\\custom\\profile"
+
+
+def test_resolve_profile_dir_reads_config_file_when_no_cli_arg(monkeypatch, tmp_path):
+    monkeypatch.setattr(main, "_app_dir", lambda: tmp_path)
+    (tmp_path / main.PROFILE_CONFIG_FILENAME).write_text(
+        "C:\\Users\\test\\Chrome\\User Data\n", encoding="utf-8"
+    )
+
+    result = main._resolve_profile_dir(None)
+
+    assert result == "C:\\Users\\test\\Chrome\\User Data"
+
+
+def test_resolve_profile_dir_uses_default_when_no_cli_arg_and_no_config(monkeypatch, tmp_path):
+    monkeypatch.setattr(main, "_app_dir", lambda: tmp_path)
+
+    result = main._resolve_profile_dir(None)
+
+    assert result == str(tmp_path / "chrome_profile")
+
+
 def test_main_notifies_when_no_excel_path_selected(monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["main.py"])
     monkeypatch.setattr(main, "_resolve_excel_path", lambda cli_arg, ask_func=None: None)

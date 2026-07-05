@@ -33,6 +33,28 @@ def _app_dir() -> pathlib.Path:
 DEFAULT_PROFILE_DIR = str(_app_dir() / "chrome_profile")
 
 
+PROFILE_CONFIG_FILENAME = "profile_dir.txt"
+
+
+def _resolve_profile_dir(cli_arg: str | None) -> str:
+    """--profile-dir 인자가 있으면 그대로 쓴다.
+
+    없으면 exe와 같은 폴더의 `profile_dir.txt`에 적힌 경로를 쓴다. 이 파일은
+    회사 계정처럼 평소 쓰는 크롬의 진짜 로그인 프로필을 재사용해야 하는
+    사용자가, 매번 명령줄에 --profile-dir를 치지 않고도 exe를 더블클릭만 하면
+    같은 경로가 쓰이도록 하기 위한 설정 파일이다. 둘 다 없으면 기존처럼
+    자동화 전용 프로필(`chrome_profile`)을 쓴다.
+    """
+    if cli_arg:
+        return cli_arg
+    config_path = _app_dir() / PROFILE_CONFIG_FILENAME
+    if config_path.exists():
+        content = config_path.read_text(encoding="utf-8").strip()
+        if content:
+            return content
+    return str(_app_dir() / "chrome_profile")
+
+
 def _resolve_excel_path(cli_arg: str | None, ask_func=None) -> str | None:
     """커맨드라인 인자가 있으면 그대로 쓰고, 없으면 파일선택창을 띄운다."""
     if cli_arg:
@@ -114,7 +136,15 @@ def main() -> None:
         default=None,
         help="업로드 목록 엑셀 파일 경로 (생략하면 파일선택창이 뜬다)",
     )
-    parser.add_argument("--profile-dir", default=DEFAULT_PROFILE_DIR)
+    parser.add_argument(
+        "--profile-dir",
+        default=None,
+        help=(
+            "로그인 세션을 저장할 Chrome 프로필 폴더. 생략하면 exe와 같은 폴더의 "
+            f"{PROFILE_CONFIG_FILENAME} 파일에 적힌 경로를, 그마저 없으면 "
+            "chrome_profile 폴더를 쓴다."
+        ),
+    )
     parser.add_argument(
         "--headless",
         action="store_true",
@@ -128,7 +158,7 @@ def main() -> None:
         return
 
     try:
-        run(excel_path, args.profile_dir, headless=args.headless)
+        run(excel_path, _resolve_profile_dir(args.profile_dir), headless=args.headless)
     except (FileNotFoundError, ValueError, RuntimeError, PlaywrightError) as exc:
         _notify("오류", f"오류: {exc}", error=True)
         sys.exit(1)
