@@ -11,6 +11,7 @@ import excel_io
 import row_processor
 import thumbnail
 import upload_flow
+from playwright.sync_api import Error as PlaywrightError
 
 DEFAULT_PROFILE_DIR = str(pathlib.Path(__file__).parent / "chrome_profile")
 DASHBOARD_URL = "https://creator.tv.naver.com/"
@@ -82,7 +83,7 @@ def main() -> None:
     args = parser.parse_args()
     try:
         run(args.excel_path, args.profile_dir, headless=args.headless)
-    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+    except (FileNotFoundError, ValueError, RuntimeError, PlaywrightError) as exc:
         print(f"오류: {exc}")
         sys.exit(1)
 
