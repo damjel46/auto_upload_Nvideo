@@ -18,12 +18,11 @@ MENU_CLIP_TEXT = "클립 업로드"
 FILE_SELECT_BUTTON_TEXT = "파일 선택"
 
 # 상세정보 입력
-# 2026-07: 실사이트 DevTools로 확인한 실제 값으로 수정 (#title-input/#desc-input/#save-btn은
-# 추측이었고 실제로 존재하지 않았음). 제목/설명 입력창은 실사이트에서 바깥쪽이 감싸는
-# div(role=generic, 포커스 불가)이고 실제 입력 가능한 요소는 그 안에 중첩되어 있어,
-# :is(input, textarea, [contenteditable="true"])로 내부의 실제 입력 요소를 찾는다.
-TITLE_INPUT = '[class*="InputText_input_text_area"] :is(input, textarea, [contenteditable="true"])'
-DESC_INPUT = '[class*="InputTextArea_input_text_area"] :is(input, textarea, [contenteditable="true"])'
+# 2026-07: 실사이트에서 제목/설명 입력창의 실제 CSS 클래스(InputText_input_text__...)가
+# 페이지의 다른 무관한 입력창(예: 택배코드)과 동일하게 재사용되어 CSS로는 구분이
+# 안 됐다. 대신 접근성 라벨 텍스트로 찾는다 (upload_flow.py에서 get_by_role 사용).
+TITLE_LABEL_TEXT = "제목"
+DESC_LABEL_TEXT = "설명"
 SAVE_BUTTON = 'button[class*="VideoDetailModal_button_save"]'
 ENCODING_STATUS = "#encoding-status"  # 실사이트에서 아직 확인되지 않음 — upload_flow.py에서도 미사용
 

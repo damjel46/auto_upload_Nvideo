@@ -21,8 +21,10 @@ def select_file(page: Page, video_path: str) -> None:
 
 
 def fill_details(page: Page, title: str, description: str) -> None:
-    page.locator(SEL.TITLE_INPUT).fill(title)
-    page.locator(SEL.DESC_INPUT).fill(description)
+    # CSS class 기반 선택은 실사이트에서 다른 무관한 입력창과 클래스가 겹쳐 불안정했다.
+    # 화면에 보이는 라벨 텍스트로 찾는 접근성 기반 방식이 훨씬 안정적이다.
+    page.get_by_role("textbox", name=SEL.TITLE_LABEL_TEXT).fill(title)
+    page.get_by_role("textbox", name=SEL.DESC_LABEL_TEXT).fill(description)
 
 
 def wait_for_save_enabled(page: Page, timeout_ms: int = 180000) -> None:
