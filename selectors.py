@@ -8,7 +8,9 @@ CHANNEL_SWITCHER_BUTTON = '[class*="ButtonChannelWrap_channel_name"]'
 CHANNEL_ITEM = 'li[class*="ChannelDropdown_list_item"] button[class*="ChannelDropdown_button"]'
 
 # 업로드 시작
-CREATE_BUTTON_TEXT = "+ 만들기"
+# 2026-07: 실사이트 DevTools로 확인한 실제 값으로 수정 (버튼 접근성 이름은 "만들기"이며
+# 앞의 "+"는 아이콘일 뿐 텍스트에 포함되지 않음)
+CREATE_BUTTON_TEXT = "만들기"
 MENU_VIDEO_TEXT = "동영상 업로드"
 MENU_CLIP_TEXT = "클립 업로드"
 
