@@ -45,6 +45,11 @@
     </div>
     <button id="cover-icon-btn" class="ThumbnailImageArea_button_cover_image_test">cover</button>
     <div id="encoding-status">인코딩 중 0%</div>
+    <div id="visibility-group">
+      <label><input type="radio" name="visibility" id="visibility-public" value="public"> 공개</label>
+      <label><input type="radio" name="visibility" id="visibility-private" value="private"> 비공개</label>
+      <label><input type="radio" name="visibility" id="visibility-scheduled" value="scheduled" checked> 공개 예약</label>
+    </div>
     <button id="save-btn" class="VideoDetailModal_button_save_test" disabled>저장</button>
   </div>
 
@@ -52,8 +57,6 @@
     <h2>커버 이미지</h2>
     <input type="file" id="cover-file-input" style="display:none" />
     <button id="cover-empty-slot" class="CoverImageModal_sample_thumbnail_wrap_test">커스텀 업로드</button>
-    <input type="file" id="cover-1x1-file-input" style="display:none" />
-    <button id="cover-1x1-empty-slot" class="CoverImageModal_sample_thumbnail_wrap_test">1:1 커스텀 업로드</button>
     <button id="cover-complete-btn">완료</button>
   </div>
 
@@ -138,9 +141,6 @@
   };
   document.getElementById("cover-empty-slot").onclick = () => {
     document.getElementById("cover-file-input").click();
-  };
-  document.getElementById("cover-1x1-empty-slot").onclick = () => {
-    document.getElementById("cover-1x1-file-input").click();
   };
   document.getElementById("cover-complete-btn").onclick = () => {
     document.getElementById("cover-modal").style.display = "none";

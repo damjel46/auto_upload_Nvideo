@@ -9,6 +9,9 @@ def test_full_video_upload_flow_appends_to_content_list(studio_page, tmp_path):
     upload_flow.open_upload_dialog(studio_page, "동영상")
     upload_flow.select_file(studio_page, str(video))
     upload_flow.fill_details(studio_page, "제 목", "설명 내용")
+
+    assert studio_page.locator("#visibility-public").is_checked() is True
+
     upload_flow.wait_for_save_enabled(studio_page, timeout_ms=2000)
     upload_flow.save(studio_page)
 

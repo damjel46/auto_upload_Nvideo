@@ -28,12 +28,14 @@ ENCODING_STATUS = "#encoding-status"  # 실사이트에서 아직 확인되지 �
 
 # 커버 이미지(썸네일)
 COVER_ICON_BUTTON = 'button[class*="ThumbnailImageArea_button_cover_image"]'
-# 2026-07: 실사이트 DevTools로 확인. 16:9/1:1 커버 모두 같은 컴포넌트(클래스)를 재사용하며,
-# 각 섹션의 "커스텀 업로드" 칸은 문서 순서상 첫 번째로 나온다 (16:9가 위, 1:1이 아래).
-# thumbnail.py에서 .nth(0)/.nth(1)로 구분한다. 1:1 섹션은 아직 실사이트에서 직접
-# 확인되지 않았으므로, 두 섹션 모두 이 클래스를 재사용한다는 가정은 검증이 더 필요하다.
+# 2026-07: 실사이트 DevTools로 확인. 실사용 시 1:1 커버는 별도로 선택하지 않아도 되는
+# 것으로 확인되어, 16:9 커버의 커스텀 업로드 칸만 클릭한다.
 COVER_CUSTOM_UPLOAD_SLOT = 'button[class*="CoverImageModal_sample_thumbnail_wrap"]'
 COVER_COMPLETE_BUTTON_TEXT = "완료"
+
+# 공개 여부: 실사이트에서 새 업로드 시 기본값이 항상 "공개"는 아닐 수 있어, 저장 전에
+# 명시적으로 "공개"를 선택한다. exact=True로 매칭해야 "비공개"/"공개 예약"과 헷갈리지 않는다.
+PUBLIC_RADIO_LABEL_TEXT = "공개"
 
 # 로그인 상태 확인
 LOGGED_IN_MARKER = CHANNEL_SWITCHER_BUTTON

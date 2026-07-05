@@ -25,6 +25,9 @@ def fill_details(page: Page, title: str, description: str) -> None:
     # 화면에 보이는 라벨 텍스트로 찾는 접근성 기반 방식이 훨씬 안정적이다.
     page.get_by_role("textbox", name=SEL.TITLE_LABEL_TEXT).fill(title)
     page.get_by_role("textbox", name=SEL.DESC_LABEL_TEXT).fill(description)
+    # 공개 여부 기본값이 항상 "공개"는 아닐 수 있어 명시적으로 선택한다.
+    # exact=True로 매칭해 "비공개"/"공개 예약"과 헷갈리지 않게 한다.
+    page.get_by_role("radio", name=SEL.PUBLIC_RADIO_LABEL_TEXT, exact=True).check()
 
 
 def wait_for_save_enabled(page: Page, timeout_ms: int = 180000) -> None:

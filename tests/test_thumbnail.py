@@ -14,7 +14,7 @@ def test_set_thumbnail_does_nothing_when_path_is_none(studio_page, tmp_path):
     assert studio_page.locator("#cover-modal").is_visible() is False
 
 
-def test_set_thumbnail_uploads_to_both_slots_and_closes_popup(studio_page, tmp_path):
+def test_set_thumbnail_uploads_cover_and_closes_popup(studio_page, tmp_path):
     video = tmp_path / "video.mp4"
     video.write_bytes(b"x")
     thumb = tmp_path / "thumb.jpg"
@@ -25,5 +25,4 @@ def test_set_thumbnail_uploads_to_both_slots_and_closes_popup(studio_page, tmp_p
     thumbnail.set_thumbnail(studio_page, str(thumb))
 
     assert studio_page.eval_on_selector("#cover-file-input", "el => el.files[0].name") == "thumb.jpg"
-    assert studio_page.eval_on_selector("#cover-1x1-file-input", "el => el.files[0].name") == "thumb.jpg"
     assert studio_page.locator("#cover-modal").is_visible() is False
