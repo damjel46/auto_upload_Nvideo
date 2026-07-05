@@ -16,15 +16,19 @@ MENU_CLIP_TEXT = "클립 업로드"
 FILE_SELECT_BUTTON_TEXT = "파일 선택"
 
 # 상세정보 입력
-TITLE_INPUT = "#title-input"
-DESC_INPUT = "#desc-input"
-SAVE_BUTTON = "#save-btn"
-ENCODING_STATUS = "#encoding-status"
+# 2026-07: 실사이트 DevTools로 확인한 실제 값으로 수정 (#title-input/#desc-input/#save-btn은
+# 추측이었고 실제로 존재하지 않았음). 제목/설명 입력창은 실사이트에서 바깥쪽이 감싸는
+# div(role=generic, 포커스 불가)이고 실제 입력 가능한 요소는 그 안에 중첩되어 있어,
+# :is(input, textarea, [contenteditable="true"])로 내부의 실제 입력 요소를 찾는다.
+TITLE_INPUT = '[class*="InputText_input_text_area"] :is(input, textarea, [contenteditable="true"])'
+DESC_INPUT = '[class*="InputTextArea_input_text_area"] :is(input, textarea, [contenteditable="true"])'
+SAVE_BUTTON = 'button[class*="VideoDetailModal_button_save"]'
+ENCODING_STATUS = "#encoding-status"  # 실사이트에서 아직 확인되지 않음 — upload_flow.py에서도 미사용
 
 # 커버 이미지(썸네일)
-COVER_ICON_BUTTON = "#cover-icon-btn"
-COVER_EMPTY_SLOT = "#cover-empty-slot"
-COVER_1X1_EMPTY_SLOT = "#cover-1x1-empty-slot"
+COVER_ICON_BUTTON = 'button[class*="ThumbnailImageArea_button_cover_image"]'
+COVER_EMPTY_SLOT = "#cover-empty-slot"  # 실사이트에서 아직 확인되지 않음
+COVER_1X1_EMPTY_SLOT = "#cover-1x1-empty-slot"  # 실사이트에서 아직 확인되지 않음
 COVER_COMPLETE_BUTTON_TEXT = "완료"
 
 # 로그인 상태 확인
