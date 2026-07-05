@@ -17,12 +17,14 @@ def set_thumbnail(page: Page, thumbnail_path: str | None) -> None:
 
     page.locator(SEL.COVER_ICON_BUTTON).click()
 
+    # 16:9와 1:1 커버 모두 같은 컴포넌트를 재사용하므로, 문서 순서상 첫 번째(16:9)와
+    # 두 번째(1:1)로 구분한다.
     with page.expect_file_chooser() as fc_info:
-        page.locator(SEL.COVER_EMPTY_SLOT).click()
+        page.locator(SEL.COVER_CUSTOM_UPLOAD_SLOT).nth(0).click()
     fc_info.value.set_files(thumbnail_path)
 
     with page.expect_file_chooser() as fc_info_1x1:
-        page.locator(SEL.COVER_1X1_EMPTY_SLOT).click()
+        page.locator(SEL.COVER_CUSTOM_UPLOAD_SLOT).nth(1).click()
     fc_info_1x1.value.set_files(thumbnail_path)
 
     page.get_by_text(SEL.COVER_COMPLETE_BUTTON_TEXT, exact=True).click()

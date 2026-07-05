@@ -28,8 +28,11 @@ ENCODING_STATUS = "#encoding-status"  # 실사이트에서 아직 확인되지 �
 
 # 커버 이미지(썸네일)
 COVER_ICON_BUTTON = 'button[class*="ThumbnailImageArea_button_cover_image"]'
-COVER_EMPTY_SLOT = "#cover-empty-slot"  # 실사이트에서 아직 확인되지 않음
-COVER_1X1_EMPTY_SLOT = "#cover-1x1-empty-slot"  # 실사이트에서 아직 확인되지 않음
+# 2026-07: 실사이트 DevTools로 확인. 16:9/1:1 커버 모두 같은 컴포넌트(클래스)를 재사용하며,
+# 각 섹션의 "커스텀 업로드" 칸은 문서 순서상 첫 번째로 나온다 (16:9가 위, 1:1이 아래).
+# thumbnail.py에서 .nth(0)/.nth(1)로 구분한다. 1:1 섹션은 아직 실사이트에서 직접
+# 확인되지 않았으므로, 두 섹션 모두 이 클래스를 재사용한다는 가정은 검증이 더 필요하다.
+COVER_CUSTOM_UPLOAD_SLOT = 'button[class*="CoverImageModal_sample_thumbnail_wrap"]'
 COVER_COMPLETE_BUTTON_TEXT = "완료"
 
 # 로그인 상태 확인
