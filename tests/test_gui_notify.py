@@ -1,4 +1,7 @@
 # naver_tv_uploader/tests/test_gui_notify.py
+# 주의: 아래 테스트들은 반드시 messagebox.showinfo/showerror 또는 tkinter.Tk를
+# monkeypatch로 막아야 한다. 실제 팝업을 그대로 띄우면 사람이 클릭할 때까지
+# 무한정 멈춘다 (테스트 실행이 영원히 끝나지 않음).
 import gui_notify
 
 
